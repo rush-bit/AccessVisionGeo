@@ -1,6 +1,4 @@
 """
-AccessVision — Utilities Module
-========================================
 Visualization, map generation, and report saving functions.
 
 UPGRADED: Added ML land-cover map, NDWI map, comparison map,
@@ -57,7 +55,7 @@ def save_ndvi_map(ndvi, output_path=None):
     plt.tight_layout()
     fig.savefig(output_path, dpi=OUTPUT_DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"  💾 NDVI map saved: {output_path}")
+    print(f"  NDVI map saved: {output_path}")
 
 
 # ──────────────────────────────────────────────────────────────
@@ -88,7 +86,7 @@ def save_ndwi_map(ndwi, output_path=None):
     plt.tight_layout()
     fig.savefig(output_path, dpi=OUTPUT_DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"  💾 NDWI map saved: {output_path}")
+    print(f"  NDWI map saved: {output_path}")
 
 
 # ──────────────────────────────────────────────────────────────
@@ -124,7 +122,7 @@ def save_classification_map(classification, output_path=None):
     plt.tight_layout()
     fig.savefig(output_path, dpi=OUTPUT_DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"  💾 Rule-based classification map saved: {output_path}")
+    print(f"  Rule-based classification map saved: {output_path}")
 
 
 # ──────────────────────────────────────────────────────────────
@@ -179,7 +177,7 @@ def save_ml_landcover_map(ml_classification, output_path=None):
     plt.tight_layout()
     fig.savefig(output_path, dpi=OUTPUT_DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"  💾 ML land-cover map saved: {output_path}")
+    print(f"  ML land-cover map saved: {output_path}")
 
 
 # ──────────────────────────────────────────────────────────────
@@ -267,7 +265,7 @@ def save_fused_map(fused_classification, ml_classification=None, output_path=Non
     plt.tight_layout()
     fig.savefig(output_path, dpi=OUTPUT_DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"  💾 Fused land-cover map saved: {output_path}")
+    print(f"  Fused land-cover map saved: {output_path}")
 
 
 # ──────────────────────────────────────────────────────────────
@@ -324,7 +322,7 @@ def save_recommendation_map(classification, zone_df, grid_size=50, output_path=N
     plt.tight_layout()
     fig.savefig(output_path, dpi=OUTPUT_DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"  💾 Recommendation map saved: {output_path}")
+    print(f"  Recommendation map saved: {output_path}")
 
 
 # ──────────────────────────────────────────────────────────────
@@ -349,7 +347,7 @@ def save_rgb_composite(rgb_image, output_path=None):
     plt.tight_layout()
     fig.savefig(output_path, dpi=OUTPUT_DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"  💾 RGB composite saved: {output_path}")
+    print(f"  RGB composite saved: {output_path}")
 
 
 # ──────────────────────────────────────────────────────────────
@@ -362,7 +360,7 @@ def save_report(zone_df, output_path=None):
         output_path = os.path.join(OUTPUT_DIR, "recommendations.csv")
 
     zone_df.to_csv(output_path, index=False)
-    print(f"  💾 Report saved: {output_path}")
+    print(f"  Report saved: {output_path}")
 
 
 def save_summary_statistics(classification, ndvi, zone_df, output_path=None,
@@ -384,7 +382,7 @@ def save_summary_statistics(classification, ndvi, zone_df, output_path=None,
 
     lines = [
         "=" * 65,
-        "  🌿 AccessVision — AI-Powered Analysis Report",
+        "  AccessVision — AI-Powered Analysis Report",
         "=" * 65,
         "",
         f"  Pilot Region     : {REGION_NAME}",
@@ -506,6 +504,6 @@ def save_summary_statistics(classification, ndvi, zone_df, output_path=None,
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(text)
 
-    print(f"  💾 Summary statistics saved: {output_path}")
+    print(f"  Summary statistics saved: {output_path}")
     print()
     print(text)

@@ -1,6 +1,4 @@
 """
-AccessVision — Analysis Module
-=======================================
 Land classification, feasibility assessment, and recommendation engine.
 
 UPGRADED:
@@ -72,7 +70,7 @@ def classify_land_rulebased(ndvi):
 
     # Print distribution
     total = classification.size
-    print(f"  ✅ [Rule-Based] Land classification complete")
+    print(f"  [Rule-Based] Land classification complete")
     for class_id, label in RULEBASED_LAND_CLASS_LABELS.items():
         count = np.count_nonzero(classification == class_id)
         pct = (count / total) * 100
@@ -179,7 +177,7 @@ def compute_zone_statistics(classification, ndvi, grid_size=50,
             zone_id += 1
 
     df = pd.DataFrame(zones)
-    print(f"  ✅ Zone statistics computed: {len(df)} zones (grid size: {grid_size}px)")
+    print(f"  Zone statistics computed: {len(df)} zones (grid size: {grid_size}px)")
     return df
 
 
@@ -207,7 +205,7 @@ def assign_climate_to_zones(zone_df, climate_df):
         for col in ["rainfall_mm", "temperature_c", "soil_type"]:
             if col in climate_df.columns:
                 zone_df[col] = climate_df[col].iloc[0]
-        print(f"  ✅ Climate data applied uniformly (single region)")
+        print(f"  Climate data applied uniformly (single region)")
     elif len(climate_df) >= len(zone_df):
         # Multi-zone: merge by zone_id
         zone_df = zone_df.merge(
@@ -215,7 +213,7 @@ def assign_climate_to_zones(zone_df, climate_df):
             on="zone_id",
             how="left"
         )
-        print(f"  ✅ Climate data merged by zone_id")
+        print(f"  Climate data merged by zone_id")
     else:
         # Fewer climate zones than image zones: cycle through
         n_climate = len(climate_df)
@@ -223,7 +221,7 @@ def assign_climate_to_zones(zone_df, climate_df):
             if col in climate_df.columns:
                 values = climate_df[col].values
                 zone_df[col] = [values[i % n_climate] for i in range(len(zone_df))]
-        print(f"  ✅ Climate data cycled across {len(zone_df)} zones ({n_climate} climate records)")
+        print(f"  Climate data cycled across {len(zone_df)} zones ({n_climate} climate records)")
 
     return zone_df
 
@@ -282,7 +280,7 @@ def generate_recommendations_ml(zone_df):
     # Summary
     high_priority = sum(1 for p in priorities if p == "High")
     medium_priority = sum(1 for p in priorities if p == "Medium")
-    print(f"  ✅ [ML-Based] Recommendations generated for {len(zone_df)} zones")
+    print(f"  [ML-Based] Recommendations generated for {len(zone_df)} zones")
     print(f"     High priority: {high_priority}, Medium: {medium_priority}")
 
     return zone_df
@@ -342,7 +340,7 @@ def generate_recommendations(zone_df):
     # Summary
     high_priority = sum(1 for p in priorities if p == "High")
     medium_priority = sum(1 for p in priorities if p == "Medium")
-    print(f"  ✅ [Rule-Based] Recommendations generated for {len(zone_df)} zones")
+    print(f"  [Rule-Based] Recommendations generated for {len(zone_df)} zones")
     print(f"     High priority: {high_priority}, Medium: {medium_priority}")
 
     return zone_df

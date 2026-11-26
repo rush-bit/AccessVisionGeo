@@ -1,6 +1,4 @@
 """
-AccessVision — Preprocessing Module
-============================================
 Handles loading satellite imagery (GeoTIFF), ESA WorldCover maps,
 and climate data (CSV). Normalizes pixel values and extracts
 individual spectral bands.
@@ -48,7 +46,7 @@ def load_satellite_image(filepath):
                 print(f"  ⚠ Warning: Band '{band_name}' (index {band_index}) not found. "
                       f"Image has {src.count} bands.")
 
-    print(f"  ✅ Loaded satellite image: {os.path.basename(filepath)}")
+    print(f"  Loaded satellite image: {os.path.basename(filepath)}")
     print(f"     Dimensions: {width} x {height} pixels")
     print(f"     Bands loaded: {list(bands.keys())}")
 
@@ -116,7 +114,7 @@ def load_climate_data(filepath):
     if missing:
         raise ValueError(f"Climate CSV is missing required columns: {missing}")
 
-    print(f"  ✅ Loaded climate data: {os.path.basename(filepath)}")
+    print(f"  Loaded climate data: {os.path.basename(filepath)}")
     print(f"     Zones: {len(df)}, Columns: {list(df.columns)}")
 
     return df
@@ -140,7 +138,7 @@ def create_rgb_composite(bands_dict):
     blue = bands_dict.get("blue")
 
     if red is None or green is None or blue is None:
-        print("  ⚠ Cannot create RGB composite — missing bands.")
+        print("  Cannot create RGB composite — missing bands.")
         return None
 
     # Stack and apply a simple contrast stretch

@@ -1,6 +1,4 @@
 """
-AccessVision — Main Pipeline (AI-Upgraded)
-====================================================
 Entry point for the AI-powered geospatial analysis pipeline.
 
 UPGRADED PIPELINE:
@@ -55,7 +53,7 @@ def print_banner():
     """Print the project banner."""
     print()
     print("=" * 65)
-    print("  🌿 AccessVision")
+    print("  AccessVision")
     print("  AI-Powered Geospatial Decision Support System")
     print("  ──────────────────────────────────────────────")
     print(f"  Pilot Region : {REGION_NAME}")
@@ -78,7 +76,7 @@ def resolve_file_path(directory, config_file, extension, label):
     # Auto-detect
     path = auto_detect_file(directory, extension)
     if path:
-        print(f"  📁 Auto-detected {label}: {os.path.basename(path)}")
+        print(f"  Auto-detected {label}: {os.path.basename(path)}")
         return path
 
     return None
@@ -106,14 +104,14 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
     # ──────────────────────────────────────────────────────────
     # STEP 1: Resolve Input Files
     # ──────────────────────────────────────────────────────────
-    print("📌 Step 1: Locating input files...")
+    print("Step 1: Locating input files...")
 
     if satellite_path is None:
         satellite_path = resolve_file_path(
             SATELLITE_DIR, SATELLITE_FILE, ".tif", "satellite image"
         )
     if satellite_path is None:
-        print("  ❌ ERROR: No satellite image found!")
+        print("  ERROR: No satellite image found!")
         print(f"     Place a .tif file in: {SATELLITE_DIR}")
         print("     Or run: python generate_dummy_data.py")
         sys.exit(1)
@@ -123,7 +121,7 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
             CLIMATE_DIR, CLIMATE_FILE, ".csv", "climate data"
         )
     if climate_path is None:
-        print("  ❌ ERROR: No climate data file found!")
+        print("  ERROR: No climate data file found!")
         print(f"     Place a .csv file in: {CLIMATE_DIR}")
         print("     Or run: python generate_dummy_data.py")
         sys.exit(1)
@@ -136,9 +134,9 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
         )
     if worldcover_path and os.path.exists(worldcover_path):
         has_worldcover = True
-        print(f"  🤖 ML MODE: WorldCover map found — full AI pipeline enabled")
+        print(f"  ML MODE: WorldCover map found — full AI pipeline enabled")
     else:
-        print(f"  ℹ️  FALLBACK MODE: No WorldCover map — using rule-based classification")
+        print(f"FALLBACK MODE: No WorldCover map — using rule-based classification")
         print(f"     To enable ML mode, place a WorldCover .tif in: {WORLDCOVER_DIR}")
 
     print()
@@ -146,7 +144,7 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
     # ──────────────────────────────────────────────────────────
     # STEP 2: Load & Preprocess Satellite Data
     # ──────────────────────────────────────────────────────────
-    print("📌 Step 2: Loading and preprocessing satellite data...")
+    print("Step 2: Loading and preprocessing satellite data...")
 
     satellite_data = load_satellite_image(satellite_path)
     bands = normalize_bands(satellite_data["bands"])
@@ -158,14 +156,14 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
     # ──────────────────────────────────────────────────────────
     # STEP 3: Compute Spectral Indices (NDVI + NDWI)
     # ──────────────────────────────────────────────────────────
-    print("📌 Step 3: Computing spectral indices...")
+    print("Step 3: Computing spectral indices...")
 
     nir = bands.get("nir")
     red = bands.get("red")
     green = bands.get("green")
 
     if nir is None or red is None:
-        print("  ❌ ERROR: NIR and Red bands are required for NDVI.")
+        print("  ERROR: NIR and Red bands are required for NDVI.")
         sys.exit(1)
 
     ndvi = compute_ndvi(nir, red)
@@ -183,7 +181,7 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
     comparison_stats = None
 
     if has_worldcover:
-        print("📌 Step 4: AI/ML Land-Cover Inference (ESA WorldCover)...")
+        print("Step 4: AI/ML Land-Cover Inference (ESA WorldCover)...")
         print("  ──────────────────────────────────────────────")
         print("  This step uses a PRETRAINED DEEP LEARNING MODEL")
         print("  trained by ESA on Sentinel-1/2 satellite imagery.")
@@ -201,13 +199,13 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
 
         # Refine ML classification with spectral indices
         print()
-        print("  🔬 Refining ML classification with spectral indices...")
+        print("  Refining ML classification with spectral indices...")
         fused_classification = refine_with_indices(
             ml_classification, ndvi, ndwi
         )
         print()
     else:
-        print("📌 Step 4: Rule-Based Land Classification (NDVI Thresholds)...")
+        print("Step 4: Rule-Based Land Classification (NDVI Thresholds)...")
 
     # Always compute rule-based classification (for comparison or as primary)
     rulebased_classification = classify_land_rulebased(ndvi)
@@ -215,7 +213,7 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
 
     # Compare ML vs rule-based if both available
     if ml_classification is not None:
-        print("📌 Step 4b: Comparing ML vs Rule-Based Classification...")
+        print("Step 4b: Comparing ML vs Rule-Based Classification...")
         comparison_stats = compare_ml_vs_rulebased(
             ml_classification, rulebased_classification
         )
@@ -229,7 +227,7 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
     # ──────────────────────────────────────────────────────────
     # STEP 5: Zone Statistics & Climate Merge
     # ──────────────────────────────────────────────────────────
-    print("📌 Step 5: Computing zone statistics...")
+    print("Step 5: Computing zone statistics...")
 
     zone_df = compute_zone_statistics(
         primary_classification, ndvi,
@@ -243,7 +241,7 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
     # ──────────────────────────────────────────────────────────
     # STEP 6: Generate Recommendations
     # ──────────────────────────────────────────────────────────
-    print("📌 Step 6: Generating greening recommendations...")
+    print("Step 6: Generating greening recommendations...")
 
     if use_ml:
         zone_df = generate_recommendations_ml(zone_df)
@@ -260,7 +258,7 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
     # ──────────────────────────────────────────────────────────
     # STEP 7: Save All Outputs
     # ──────────────────────────────────────────────────────────
-    print("📌 Step 7: Saving outputs...")
+    print("Step 7: Saving outputs...")
     print()
 
     ensure_output_dir()
@@ -303,18 +301,18 @@ def main(satellite_path=None, climate_path=None, worldcover_path=None,
     elapsed = time.time() - start_time
     print()
     print("=" * 65)
-    print(f"  ✅ Analysis complete! (Time: {elapsed:.1f} seconds)")
-    print(f"  📂 Results saved to: {OUTPUT_DIR}")
+    print(f"  Analysis complete! (Time: {elapsed:.1f} seconds)")
+    print(f"  Results saved to: {OUTPUT_DIR}")
     if use_ml:
-        print(f"  🤖 Mode: AI/ML (ESA WorldCover + NDVI/NDWI refinement)")
+        print(f"  Mode: AI/ML (ESA WorldCover + NDVI/NDWI refinement)")
     else:
-        print(f"  📊 Mode: Rule-Based (NDVI thresholds)")
+        print(f"  Mode: Rule-Based (NDVI thresholds)")
     print()
     print("  Output files:")
     for f in sorted(os.listdir(OUTPUT_DIR)):
         fpath = os.path.join(OUTPUT_DIR, f)
         size_kb = os.path.getsize(fpath) / 1024
-        print(f"    📄 {f:40s} ({size_kb:.0f} KB)")
+        print(f"    {f:40s} ({size_kb:.0f} KB)")
     print()
     print("=" * 65)
     print()

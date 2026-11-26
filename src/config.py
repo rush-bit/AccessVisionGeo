@@ -1,6 +1,4 @@
 """
-AccessVision — Configuration File
-=========================================
 Central place for all paths, thresholds, and settings.
 Edit values here to customize the analysis for your region.
 
