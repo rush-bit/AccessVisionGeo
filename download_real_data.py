@@ -331,7 +331,7 @@ def download_worldcover():
     The WorldCover file on ESA's S3 is a Cloud Optimized GeoTIFF (COG),
     so we can read just the window we need.
     """
-    tile = "N23E076"
+    tile = "N21E075"
     url = (
         f"https://esa-worldcover.s3.eu-central-1.amazonaws.com/"
         f"v200/2021/map/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif"

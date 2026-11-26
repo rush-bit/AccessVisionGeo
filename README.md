@@ -191,8 +191,8 @@ python download_data.py
 
 #### WorldCover Download:
 
-1. Download tile N23E076 from [ESA WorldCover](https://esa-worldcover.org/)
-2. Or direct URL: `https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N23E076_Map.tif`
+1. Download tile N21E075 from [ESA WorldCover](https://esa-worldcover.org/)
+2. Or direct URL: `https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E075_Map.tif`
 3. Place in `data/worldcover/`
 
 ---

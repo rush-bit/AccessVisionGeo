@@ -30,7 +30,7 @@ REGION = {
     "east": 77.20,
     "north": 23.25,
     "sentinel2_tile": "T43QFB",        # Approximate Sentinel-2 tile
-    "worldcover_tile": "N23E076",       # WorldCover tile name
+    "worldcover_tile": "N21E075",       # WorldCover tile name
 }
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -93,7 +93,7 @@ def download_worldcover():
     ESA WorldCover 2021 tiles are available as free GeoTIFF downloads.
     Each tile covers a 3° x 3° area.
 
-    For Sehore (23°N, 77°E), we need tile: N23E076
+    For Sehore (23°N, 77°E), we need tile: N21E075
     (covers 23°N-26°N, 76°E-79°E)
     """
     try:
